@@ -47,8 +47,6 @@ V100S_PCIE_32GB = SystemClass("V100S-PCIE-32GB", ["Tesla V100S-PCIE-32GB"], ["1D
 ```
 
 
-
-***
 [adding-a-new-system]: https://github.com/ltechkorea/inference_results_v1.0/blob/ltech/closed/NVIDIA/performance_tuning_guide.md "adding a new system"
 [system_list.py]: https://github.com/ltechkorea/inference_results_v1.0/blob/ltech/closed/NVIDIA/code/common/system_list.py "system list"
 [config.json]: https://github.com/ltechkorea/inference_results_v1.0/blob/ltech/closed/NVIDIA/configs/resnet50/Server/config.json "config.json"
