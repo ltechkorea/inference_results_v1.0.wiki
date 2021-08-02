@@ -59,6 +59,50 @@ Once you are happy with the tree structure, [truncate the accuracy logs](https:/
       INFO:main:Results=2, NoResults=0
       INFO:main:SUMMARY: submission looks OK
 ```
+## Encrypting your project for submission
+
+In this version of MLPerf Inference, there is a new secure submission process where submitters must generate an encrypted
+tarball of their submission repository and submit that along with the decryption password and SHA1 hash of the encrypted
+tarball to the MLPerf Inference results chair.
+
+In NVIDIA's submission, there is a script located at `scripts/pack_submission.sh`. To create an encrypted tarball and
+generate the SHA1 of the tarball, first change the `SUBMITTER` variable in `scripts/pack_submission.sh` to your company
+name. Then from the project root, run:
+
+```
+bash scripts/pack_submission.sh --pack
+```
+
+This command will prompt to enter and then confirm an encryption password. You must relay this password to the MLPerf
+Inference results chair. After this command finishes running, there will be at least 2 files:
+
+ - `mlperf_submission_${SUBMITTER}.tar.gz` - The encrypted tarball, encrypted with AES256
+ - `mlperf_submission_${SUBMITTER}.sha1` - A text file containing the sha1 hash of the encrypted tarball
+
+If you have run the submission checker, this script will also grab the last 2 lines from
+`closed/NVIDIA/results/submission_checker_log.txt` as a summary. This file will be stored at:
+
+ - `mlperf_submission_${SUBMITTER}_checker_summary.txt`
+
+## To submit your submission
+
+To submit, the following actions must be performed *before* the submission deadline.
+
+After you have run the above script:
+ - `mlperf_submission_${SUBMITTER}.tar.gz` - The encrypted tarball must be uploaded to some online storage that can be
+   accessed by the MLPerf Inference results chair.
+
+The following files must be emailed to the MLPerf Inference results chair:
+ - A link to the cloud storage where your encrypted tarball is stored
+ - `mlperf_submission_${SUBMITTER}.sha1` - A text file containing the sha1 hash of the encrypted tarball
+ - The decryption password
+ - Your modified `scripts/pack_submission.sh` to decrypt the tarball, with instructions to run:
+ ```
+ bash path/to/pack_submission.sh --unpack
+ ```
+ - `mlperf_submission_${SUBMITTER}_checker_summary.txt` - A summary of the submission checker output
+
+**IMPORTANT**: The current MLPerf Inference Results Chair is Guenther Schmuelling (guschmue@microsoft.com).
 
 ### Push the changes
 
